@@ -18,9 +18,9 @@
     "resume": "Resume"
   },
   "profile": {
-    "role": "SENIOR FRONTEND ENGINEER",
+    "role": "FRONTEND ENGINEER",
     "headline": "Architecting fast, reliable React/Next.js platforms — extended with hands-on AI/LLM integration.",
-    "location": "Australia · Full work rights (WHV valid until May 2027)",
+    "location": "Based in Japan",
     "bio1": "Frontend Engineer with 4 years building production React/Next.js platforms, from enterprise SaaS to AI-integrated internal tools — owning everything from rendering strategy to design systems.",
     "bio2": "Comfortable owning technical decisions — rendering strategy, component architecture, performance — and partnering directly with stakeholders to turn ambiguous requirements into shipped, reliable products.",
     "focusAreas": "Focus areas: React/Next.js architecture, design systems, Core Web Vitals & performance, LLM/RAG integration, and cross-functional technical leadership.",
@@ -57,7 +57,7 @@
         "Built and shipped the core version of the platform within one month including dashboard, learning-progress tracking, and growth-analytics views."
       ]
     },
-    "openTo": "Open to Senior Frontend / Full-Stack roles in Australia — full Australian work rights (WHV valid to 05/2027)."
+    "openTo": "Open to Frontend / Full-Stack roles in Japan."
   },
   "skill": {
     "overline": "CORE STRENGTHS",
