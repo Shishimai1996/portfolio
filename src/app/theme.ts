@@ -1,5 +1,10 @@
 import { createTheme } from "@mui/material/styles";
 
+// Keep in sync with --pf-accent-strong / --pf-bg in globals.css.
+// MUI needs literal colors here to compute hover/contrast shades.
+const ACCENT = "#8c1c3a"; // deep burgundy (= --pf-accent-strong), used for filled buttons
+const BACKGROUND = "#0c1322"; // navy
+
 // Shared type scale so EN/JA switch and all sections render at consistent sizes.
 const typeScale = {
   h1: { fontSize: "3.5rem", fontWeight: 800, lineHeight: 1.2 },
@@ -11,37 +16,37 @@ const typeScale = {
   body2: { fontSize: "0.875rem", fontWeight: 400, lineHeight: 1.6 },
 };
 
-export const themeEn = createTheme({
+// Fonts are loaded with next/font in layout.tsx and exposed as CSS variables.
+// Inter first so Latin glyphs stay consistent; Noto Sans JP covers Japanese.
+const fontFamily =
+  "var(--font-inter), var(--font-noto-jp), system-ui, -apple-system, sans-serif";
+
+const base = {
   palette: {
-    mode: "dark",
-    primary: {
-      main: "#5b8def",
+    mode: "dark" as const,
+    primary: { main: ACCENT },
+    secondary: { main: ACCENT },
+    background: { default: BACKGROUND, paper: BACKGROUND },
+    text: {
+      primary: "rgba(255, 255, 255, 0.94)",
+      secondary: "rgba(255, 255, 255, 0.76)",
     },
-    secondary: {
-      main: "#5b8def",
-    },
-    background: {
-      default: "#121212",
-    },
+    divider: "rgba(255, 255, 255, 0.09)",
   },
   typography: {
-    fontFamily: "Zain, sans-serif",
+    fontFamily,
     ...typeScale,
   },
-});
+};
+
+export const themeEn = createTheme(base);
 
 export const themeJa = createTheme({
-  palette: {
-    mode: "dark",
-    primary: {
-      main: "#5b8def",
-    },
-    secondary: {
-      main: "#5b8def",
-    },
-  },
+  ...base,
   typography: {
-    fontFamily: "Zen Maru Gothic,serif",
-    ...typeScale,
+    ...base.typography,
+    // Japanese reads better with slightly looser line height.
+    body1: { ...typeScale.body1, lineHeight: 1.8 },
+    body2: { ...typeScale.body2, lineHeight: 1.8 },
   },
 });

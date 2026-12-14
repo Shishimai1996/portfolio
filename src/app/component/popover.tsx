@@ -43,9 +43,9 @@ export const Popover = ({
       disableRestoreFocus
       PaperProps={{
         sx: {
-          background: "rgba(30, 32, 38, 0.97)",
+          background: "rgba(21, 32, 54, 0.97)",
           backdropFilter: "blur(8px)",
-          border: "1px solid rgba(91, 141, 239, 0.3)",
+          border: "1px solid rgba(var(--pf-accent-rgb), 0.3)",
           borderRadius: "12px",
           boxShadow: "0 8px 32px rgba(0, 0, 0, 0.35)",
           animation: "fadeInScale 0.2s ease-out",
@@ -75,7 +75,7 @@ export const Popover = ({
           variant="body2"
           sx={{
             fontWeight: 600,
-            color: "#ffffff",
+            color: "var(--pf-text-primary)",
             letterSpacing: "0.5px",
           }}
         >
@@ -85,7 +85,7 @@ export const Popover = ({
           variant="body2"
           sx={{
             fontWeight: 500,
-            color: "rgba(255, 255, 255, 0.85)",
+            color: "var(--pf-text-secondary)",
           }}
         >
           {countYear} year{countYear > 1 ? "s" : ""}

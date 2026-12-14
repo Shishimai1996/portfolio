@@ -10,8 +10,17 @@ export default function HelloOverlay() {
   const { t } = useTranslation();
 
   useEffect(() => {
+    // Show the intro only once per browser session, and never for users
+    // who prefer reduced motion, so returning visitors reach content at once.
+    const SEEN_KEY = "helloOverlaySeen";
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (prefersReducedMotion || sessionStorage.getItem(SEEN_KEY)) return;
+    sessionStorage.setItem(SEEN_KEY, "1");
+
     const showTimer = setTimeout(() => setVisible(true), 10);
-    const hideTimer = setTimeout(() => setVisible(false), 3000);
+    const hideTimer = setTimeout(() => setVisible(false), 1600);
 
     return () => {
       clearTimeout(showTimer);
@@ -20,7 +29,7 @@ export default function HelloOverlay() {
   }, []);
 
   return (
-    <Fade in={visible} timeout={{ enter: 200, exit: 1000 }}>
+    <Fade in={visible} timeout={{ enter: 200, exit: 600 }}>
       <Box
         sx={{
           position: "fixed",
@@ -29,7 +38,7 @@ export default function HelloOverlay() {
           zIndex: 1300,
           width: "100%",
           height: "100%",
-          background: "rgba(7, 10, 18, 0.96)",
+          background: "rgba(var(--pf-bg-rgb), 0.97)",
           backdropFilter: "blur(8px)",
           display: "flex",
           alignItems: "center",
@@ -41,7 +50,7 @@ export default function HelloOverlay() {
             width: "400px",
             height: "400px",
             background:
-              "radial-gradient(circle, rgba(91, 141, 239, 0.12) 0%, transparent 70%)",
+              "radial-gradient(circle, rgba(var(--pf-accent-rgb), 0.12) 0%, transparent 70%)",
             borderRadius: "50%",
             top: "-100px",
             left: "-100px",
@@ -85,7 +94,7 @@ export default function HelloOverlay() {
               width: "100px",
               height: "4px",
               background:
-                "linear-gradient(90deg, transparent 0%, #5b8def 50%, transparent 100%)",
+                "linear-gradient(90deg, transparent 0%, var(--pf-accent) 50%, transparent 100%)",
               margin: "20px auto 0",
               borderRadius: "2px",
               animation: "slideIn 0.8s ease-out 0.3s forwards",
@@ -112,7 +121,7 @@ export default function HelloOverlay() {
             right: "30px",
             width: "100px",
             height: "100px",
-            border: "2px solid rgba(255, 255, 255, 0.1)",
+            border: "2px solid var(--pf-border)",
             borderRadius: "20px",
             opacity: 0.5,
           }}

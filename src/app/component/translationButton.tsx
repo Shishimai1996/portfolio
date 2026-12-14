@@ -12,7 +12,7 @@ export const TranslationButton = ({
   return (
     <IconButton
       size="large"
-      sx={{ color: "#ffffffdc" }}
+      sx={{ color: "var(--pf-text-primary)" }}
       onClick={handleLanguageToggle}
     >
       <TranslateIcon />

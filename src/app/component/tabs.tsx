@@ -4,140 +4,124 @@ import Box from "@mui/material/Box";
 import Tab from "@mui/material/Tab";
 import Tabs from "@mui/material/Tabs";
 import * as React from "react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  SECTIONS,
+  SECTION_SCROLL_OFFSET,
+  scrollToSection,
+} from "../lib/constants/sections";
 import Profile from "./profile";
 import Resume from "./resume";
 import Skill from "./skill";
 import Work from "./work";
-import { useTranslation } from "react-i18next";
 
-interface TabPanelProps {
-  children?: React.ReactNode;
-  index: number;
-  value: number;
-}
+// How long to ignore scroll-spy updates after a nav click, so the indicator
+// doesn't flicker through intermediate sections during smooth scrolling.
+const CLICK_LOCK_MS = 1300; // a bit longer than the Lenis scroll (1.1s)
 
-function CustomTabPanel(props: TabPanelProps) {
-  const { children, value, index, ...other } = props;
-
-  return (
-    <div
-      role="tabpanel"
-      hidden={value !== index}
-      id={`simple-tabpanel-${index}`}
-      aria-labelledby={`simple-tab-${index}`}
-      {...other}
-    >
-      {value === index && (
-        <Box sx={{ p: { xs: 2, md: 3 }, animation: "fadeIn 0.4s ease-in-out" }}>
-          {children}
-        </Box>
-      )}
-    </div>
-  );
-}
-
-function a11yProps(index: number) {
-  return {
-    id: `simple-tab-${index}`,
-    "aria-controls": `simple-tabpanel-${index}`,
-  };
-}
-
-interface TabComponentProps {
-  tabIndex: number;
-}
-
-const TabSetting: React.FC<TabComponentProps> = ({ tabIndex }) => {
+/**
+ * Single-page layout: a sticky section nav followed by every section.
+ * The nav highlights the section currently under it (scroll spy).
+ */
+const TabSetting: React.FC = () => {
   const { t, i18n } = useTranslation();
   const isReady = i18n.isInitialized;
-  const [value, setValue] = useState(tabIndex);
-
-  const handleChange = (event: React.SyntheticEvent, newValue: number) => {
-    setValue(newValue);
-  };
+  const [active, setActive] = useState(0);
+  const lockUntil = useRef(0);
 
   useEffect(() => {
-    setValue(tabIndex);
-  }, [tabIndex]);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      if (Date.now() < lockUntil.current) return;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atBottom) {
+        setActive(SECTIONS.length - 1);
+        return;
+      }
+      let current = 0;
+      SECTIONS.forEach((section, index) => {
+        const el = document.getElementById(section.id);
+        if (el && el.getBoundingClientRect().top <= SECTION_SCROLL_OFFSET + 40) {
+          current = index;
+        }
+      });
+      setActive(current);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    update();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
 
-  const tabs = [
-    {
-      label: "tabs.profile",
-      component: <Profile />,
-    },
-    {
-      label: "tabs.skill",
-      component: <Skill />,
-    },
-    {
-      label: "tabs.work",
-      component: <Work />,
-    },
-    {
-      label: "tabs.resume",
-      component: <Resume />,
-    },
-  ];
+  const goTo = (index: number) => {
+    lockUntil.current = Date.now() + CLICK_LOCK_MS;
+    setActive(index);
+    scrollToSection(index);
+  };
+
+  const content: Record<(typeof SECTIONS)[number]["id"], React.ReactNode> = {
+    profile: <Profile onNavigate={goTo} />,
+    skill: <Skill />,
+    work: <Work />,
+    resume: <Resume />,
+  };
 
   return (
-    <Box
-      sx={{
-        width: "100%",
-        "@keyframes fadeIn": {
-          "0%": {
-            opacity: 0,
-          },
-          "100%": {
-            opacity: 1,
-          },
-        },
-      }}
-    >
+    <Box sx={{ width: "100%" }}>
       <Box
+        component="nav"
+        aria-label="Sections"
         sx={{
-          borderBottom: "1px solid rgba(255, 255, 255, 0.08)",
-          background: "rgba(255, 255, 255, 0.03)",
-          borderRadius: "12px 12px 0 0",
-          mb: 2,
+          position: "sticky",
+          top: "70px",
+          zIndex: 10,
+          borderBottom: "1px solid var(--pf-border)",
+          background: "rgba(var(--pf-bg-rgb), 0.82)",
+          backdropFilter: "blur(10px)",
         }}
       >
         <Tabs
-          value={value}
-          onChange={handleChange}
+          value={active}
+          onChange={(_event, index: number) => goTo(index)}
           centered
-          aria-label="basic tabs example"
           sx={{
             "& .MuiTabs-indicator": {
-              backgroundColor: "#5b8def",
+              backgroundColor: "var(--pf-accent)",
               height: "3px",
               borderRadius: "2px",
             },
           }}
         >
-          {tabs.map((tab, index) => (
+          {SECTIONS.map((section) => (
             <Tab
-              key={index}
-              label={isReady ? t(tab.label) : tab.label}
-              {...a11yProps(index)}
+              key={section.id}
+              label={isReady ? t(section.label) : section.label}
+              aria-controls={section.id}
               sx={{
-                color: "rgba(255, 255, 255, 0.7)",
+                color: "var(--pf-text-muted)",
                 fontWeight: 600,
-                fontSize: { xs: "0.9rem", md: "0.95rem" },
+                fontSize: { xs: "0.85rem", md: "0.95rem" },
                 textTransform: "uppercase",
                 letterSpacing: "0.4px",
                 transition: "all 0.2s ease",
-                position: "relative",
-                px: { xs: 2, md: 3 },
+                minWidth: { xs: 0, sm: 90 },
+                px: { xs: 1.5, md: 3 },
                 py: 1.25,
-
                 "&:hover": {
-                  color: "rgba(255, 255, 255, 0.95)",
-                  background: "rgba(255, 255, 255, 0.04)",
+                  color: "var(--pf-text-primary)",
+                  background: "var(--pf-surface)",
                 },
-
                 "&.Mui-selected": {
-                  color: "#ffffff",
+                  color: "var(--pf-text-primary)",
                   fontWeight: 700,
                 },
               }}
@@ -146,10 +130,19 @@ const TabSetting: React.FC<TabComponentProps> = ({ tabIndex }) => {
         </Tabs>
       </Box>
 
-      {tabs.map((tab, index) => (
-        <CustomTabPanel key={index} value={value} index={index}>
-          {tab.component}
-        </CustomTabPanel>
+      {SECTIONS.map((section, index) => (
+        <Box
+          key={section.id}
+          component="section"
+          id={section.id}
+          sx={{
+            px: { xs: 2, md: 3 },
+            // Subtle separator between sections (not above the hero).
+            borderTop: index === 0 ? "none" : "1px solid var(--pf-border)",
+          }}
+        >
+          {content[section.id]}
+        </Box>
       ))}
     </Box>
   );

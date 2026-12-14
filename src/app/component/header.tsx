@@ -11,17 +11,16 @@ import {
 } from "@mui/material";
 import AppBar from "@mui/material/AppBar";
 import Box from "@mui/material/Box";
+import ButtonBase from "@mui/material/ButtonBase";
 import IconButton from "@mui/material/IconButton";
 import Toolbar from "@mui/material/Toolbar";
 import * as React from "react";
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { menuButton } from "../lib/constants/menuButton";
-import { searchList } from "../lib/constants/searchWords";
-import { HeartButton } from "./heartButton";
+import { findSearchPage } from "../lib/constants/searchWords";
 import { Search } from "./search";
 import { TranslationButton } from "./translationButton";
-import ShinyText from "../../components/ShinyText";
 
 interface HeaderComponentProps {
   onValueChange: (value: number) => void;
@@ -29,9 +28,6 @@ interface HeaderComponentProps {
 
 export const Header: React.FC<HeaderComponentProps> = ({ onValueChange }) => {
   const { t } = useTranslation();
-  const [isHeartClicked, setIsHeartClicked] = useState(false);
-  const [search, setSearch] = useState<string>("");
-  const [debouncedValue, setDebouncedValue] = useState(search);
   const [openMenu, setOpenMenu] = useState(false);
 
   const { i18n } = useTranslation();
@@ -43,44 +39,16 @@ export const Header: React.FC<HeaderComponentProps> = ({ onValueChange }) => {
     });
   };
 
+  // Fires when a suggestion is picked or Enter is pressed (Autocomplete onChange).
   const handleInputChange = (
-    event: React.SyntheticEvent<Element, Event>,
+    _event: React.SyntheticEvent<Element, Event>,
     value: string,
   ) => {
-    setSearch(value);
-  };
-
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      setDebouncedValue(search);
-    }, 300);
-    return () => {
-      clearTimeout(handler);
-    };
-  }, [search]);
-
-  useEffect(() => {
-    if (!debouncedValue.trim()) return;
-    const result = searchList.find((item) => {
-      return (
-        item.keys.find((item) => item.includes(debouncedValue.toLowerCase())) ||
-        item.label.toLowerCase().includes(debouncedValue.toLowerCase())
-      );
-    });
-    const page = result ? result.page : undefined;
-
+    const page = findSearchPage(value ?? "");
     if (page !== undefined) {
       onValueChange(page);
-    } else {
-      console.error("Value not found in searchList");
+      setOpenMenu(false);
     }
-  }, [debouncedValue, onValueChange]);
-
-  const handleClickHeart = () => {
-    setIsHeartClicked(true);
-    setTimeout(() => {
-      setIsHeartClicked(false);
-    }, 400);
   };
 
   const handleOpenMenu = () => {
@@ -118,9 +86,11 @@ export const Header: React.FC<HeaderComponentProps> = ({ onValueChange }) => {
         position="fixed"
         elevation={0}
         sx={{
-          background: "rgba(10, 12, 20, 0.92)",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
-          color: "#ffffffdc",
+          background: "rgba(var(--pf-bg-rgb), 0.82)",
+          backdropFilter: "blur(12px)",
+          border: "none",
+          borderBottom: "1px solid var(--pf-border)",
+          color: "var(--pf-text-primary)",
           height: "70px",
           boxShadow: "0 2px 16px rgba(0, 0, 0, 0.25)",
           transition: "all 0.3s ease",
@@ -147,7 +117,7 @@ export const Header: React.FC<HeaderComponentProps> = ({ onValueChange }) => {
               transition: "all 0.3s ease",
               "&:hover": {
                 transform: "scale(1.1)",
-                color: "#5b8def",
+                color: "var(--pf-accent)",
               },
             }}
             onClick={handleOpenMenu}
@@ -155,12 +125,55 @@ export const Header: React.FC<HeaderComponentProps> = ({ onValueChange }) => {
             <MenuIcon />
           </IconButton>
 
-          <ShinyText
-            text={t("portfolio")}
-            disabled={false}
-            speed={3}
-            className="custom-class"
-          />
+          {/* Logo: name with a small monogram; returns to the top */}
+          <ButtonBase
+            onClick={() => onValueChange(0)}
+            aria-label={`${t("profile.name")} — top`}
+            sx={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 1.25,
+              borderRadius: "10px",
+              px: 0.5,
+              py: 0.5,
+              "&:hover .logo-mark": {
+                borderColor: "rgba(var(--pf-accent-rgb), 0.7)",
+                background: "rgba(var(--pf-accent-rgb), 0.14)",
+              },
+            }}
+          >
+            <Box
+              className="logo-mark"
+              aria-hidden
+              sx={{
+                width: 32,
+                height: 32,
+                display: "grid",
+                placeItems: "center",
+                borderRadius: "9px",
+                border: "1px solid rgba(var(--pf-accent-rgb), 0.4)",
+                background: "rgba(var(--pf-accent-rgb), 0.08)",
+                color: "var(--pf-accent)",
+                fontWeight: 800,
+                fontSize: "0.8rem",
+                letterSpacing: "0.02em",
+                transition: "all 0.2s ease",
+              }}
+            >
+              MS
+            </Box>
+            <Box
+              component="span"
+              sx={{
+                color: "var(--pf-text-primary)",
+                fontWeight: 700,
+                fontSize: "1rem",
+                letterSpacing: "-0.01em",
+              }}
+            >
+              {t("profile.name")}
+            </Box>
+          </ButtonBase>
 
           <Box
             sx={{
@@ -170,10 +183,6 @@ export const Header: React.FC<HeaderComponentProps> = ({ onValueChange }) => {
             }}
           >
             <Search handleInputChange={handleInputChange} />
-            <HeartButton
-              isHeartClicked={isHeartClicked}
-              handleClickHeart={handleClickHeart}
-            />
             <TranslationButton handleLanguageToggle={handleLanguageToggle} />
           </Box>
         </Toolbar>
@@ -184,9 +193,9 @@ export const Header: React.FC<HeaderComponentProps> = ({ onValueChange }) => {
             sx={{
               width: "100%",
               maxWidth: 300,
-              background: "rgba(15, 16, 20, 0.97)",
+              background: "rgba(21, 32, 54, 0.97)",
               backdropFilter: "blur(10px)",
-              border: "1px solid rgba(255, 255, 255, 0.08)",
+              border: "1px solid var(--pf-border)",
               position: "absolute",
               top: "70px",
               left: 0,
@@ -215,26 +224,22 @@ export const Header: React.FC<HeaderComponentProps> = ({ onValueChange }) => {
                         sx={{
                           transition: "all 0.3s ease",
                           "&:hover": {
-                            background: "rgba(91, 141, 239, 0.1)",
-                            borderLeft: "3px solid rgba(91, 141, 239, 0.5)",
+                            background: "rgba(var(--pf-accent-rgb), 0.1)",
+                            borderLeft: "3px solid rgba(var(--pf-accent-rgb), 0.5)",
                             pl: "calc(16px - 3px)",
                           },
                         }}
                         onClick={() => {
-                          if (item.title === "like") {
-                            handleClickHeart();
-                          } else if (item.title === "translate") {
+                          if (item.title === "translate") {
                             handleLanguageToggle();
                           }
                           setOpenMenu(false);
                         }}
                       >
                         <ListItemIcon
-                          sx={{ pointerEvents: "none", color: "#5b8def" }}
+                          sx={{ pointerEvents: "none", color: "var(--pf-accent)" }}
                         >
                           <ButtonComponent
-                            isHeartClicked={isHeartClicked}
-                            handleClickHeart={handleClickHeart}
                             handleLanguageToggle={handleLanguageToggle}
                           />
                         </ListItemIcon>
@@ -242,7 +247,7 @@ export const Header: React.FC<HeaderComponentProps> = ({ onValueChange }) => {
                           primary={t(item.title)}
                           sx={{
                             "& .MuiListItemText-primary": {
-                              color: "rgba(255, 255, 255, 0.9)",
+                              color: "var(--pf-text-primary)",
                               fontWeight: 500,
                             },
                           }}

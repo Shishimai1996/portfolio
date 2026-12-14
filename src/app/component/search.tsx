@@ -54,32 +54,32 @@ export const Search: React.FC<SearchComponentProps> = ({
         slotProps={{
           paper: {
             sx: {
-              background: "rgba(15, 16, 20, 0.98)",
+              background: "rgba(21, 32, 54, 0.98)",
               backdropFilter: "blur(15px)",
-              border: "1px solid rgba(255, 255, 255, 0.1)",
+              border: "1px solid var(--pf-border)",
               boxShadow: "0 12px 48px rgba(0, 0, 0, 0.4)",
               "& .MuiAutocomplete-listbox": {
                 padding: "8px 0",
               },
               "& .MuiAutocomplete-option": {
                 background: "transparent !important",
-                color: "#ffffff !important",
+                color: "var(--pf-text-primary) !important",
                 padding: "12px 16px !important",
                 transition: "all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1)",
                 fontSize: "14px",
                 fontWeight: 500,
 
                 "&:hover": {
-                  background: "rgba(91, 141, 239, 0.15) !important",
-                  color: "#5b8def !important",
+                  background: "rgba(var(--pf-accent-rgb), 0.15) !important",
+                  color: "var(--pf-accent) !important",
                   paddingLeft: "24px !important",
-                  borderLeft: "3px solid rgba(91, 141, 239, 0.8)",
+                  borderLeft: "3px solid rgba(var(--pf-accent-rgb), 0.8)",
                 },
 
                 "&[aria-selected='true']": {
-                  background: "rgba(91, 141, 239, 0.22) !important",
-                  color: "#5b8def !important",
-                  borderLeft: "3px solid rgba(91, 141, 239, 0.8)",
+                  background: "rgba(var(--pf-accent-rgb), 0.22) !important",
+                  color: "var(--pf-accent) !important",
+                  borderLeft: "3px solid rgba(var(--pf-accent-rgb), 0.8)",
                   paddingLeft: "24px !important",
                   fontWeight: 600,
                 },
@@ -101,22 +101,22 @@ export const Search: React.FC<SearchComponentProps> = ({
               "& .MuiOutlinedInput-root": {
                 width: "250px",
                 height: "40px",
-                background: "rgba(255, 255, 255, 0.05)",
+                background: "var(--pf-surface)",
                 backdropFilter: "blur(8px)",
-                border: "1px solid rgba(255, 255, 255, 0.1)",
+                border: "1px solid var(--pf-border)",
                 borderRadius: "12px",
                 transition: "all 0.3s ease",
-                color: "#ffffffdc",
+                color: "var(--pf-text-primary)",
 
                 "&:hover": {
-                  background: "rgba(255, 255, 255, 0.08)",
-                  borderColor: "rgba(91, 141, 239, 0.35)",
+                  background: "var(--pf-surface-hover)",
+                  borderColor: "rgba(var(--pf-accent-rgb), 0.35)",
                 },
 
                 "&.Mui-focused": {
-                  background: "rgba(255, 255, 255, 0.1)",
-                  borderColor: "rgba(91, 141, 239, 0.6)",
-                  boxShadow: "0 0 0 3px rgba(91, 141, 239, 0.15)",
+                  background: "var(--pf-surface-hover)",
+                  borderColor: "rgba(var(--pf-accent-rgb), 0.6)",
+                  boxShadow: "0 0 0 3px rgba(var(--pf-accent-rgb), 0.15)",
                 },
               },
 
@@ -125,12 +125,12 @@ export const Search: React.FC<SearchComponentProps> = ({
               },
 
               "& .MuiInputBase-input": {
-                color: "#ffffffdc",
+                color: "var(--pf-text-primary)",
                 fontSize: "14px",
                 fontWeight: 500,
 
                 "&::placeholder": {
-                  color: "rgba(255, 255, 255, 0.5)",
+                  color: "var(--pf-text-muted)",
                   opacity: 1,
                 },
               },

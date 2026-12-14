@@ -104,3 +104,30 @@ export const searchList: Search[] = [
     page: 2,
   },
 ]
+
+// Japanese tab names so the search also works in the JA view.
+const jaAliases: Record<number, string[]> = {
+  0: ['プロフィール', '自己紹介', '連絡先'],
+  1: ['スキル', '技術'],
+  2: ['実績', '作品', 'プロジェクト'],
+  3: ['経歴', '職務経歴', '履歴書'],
+}
+
+/**
+ * Resolve a search query to a tab index.
+ * Exact label/keyword matches win over partial ones, so "work" opens Work
+ * rather than Skill (whose "Framework" label merely contains "work").
+ */
+export const findSearchPage = (query: string): number | undefined => {
+  const q = query.trim().toLowerCase()
+  if (!q) return undefined
+  const entries = [
+    ...searchList.map((item) => ({ page: item.page, words: [item.label, ...item.keys] })),
+    ...Object.entries(jaAliases).map(([page, words]) => ({ page: Number(page), words })),
+  ]
+  const exact = entries.find((e) => e.words.some((w) => w.toLowerCase() === q))
+  if (exact) return exact.page
+  const prefix = entries.find((e) => e.words.some((w) => w.toLowerCase().startsWith(q)))
+  if (prefix) return prefix.page
+  return entries.find((e) => e.words.some((w) => w.toLowerCase().includes(q)))?.page
+}

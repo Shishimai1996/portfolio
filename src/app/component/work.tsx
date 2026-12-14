@@ -1,11 +1,11 @@
 "use client";
 
+import { Reveal } from "./reveal";
+import { SectionHeading } from "./sectionHeading";
 import Box from "@mui/material/Box";
-import ButtonBase from "@mui/material/ButtonBase";
 import Typography from "@mui/material/Typography";
-import { styled } from "@mui/material/styles";
+import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { useTranslation } from "react-i18next";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -17,7 +17,6 @@ const images = [
     titleKey: "work.rag.title",
     descriptionKey: "work.rag.description",
     tech: "React · TypeScript · Node.js · OpenAI API",
-    width: "40%",
     link: "https://rag-two-brown.vercel.app/",
   },
   {
@@ -26,7 +25,6 @@ const images = [
     titleKey: "work.todo.title",
     descriptionKey: "work.todo.description",
     tech: "Next.js · TypeScript · PostgreSQL · REST API",
-    width: "40%",
     link: "http://52.194.34.190/",
   },
   {
@@ -35,7 +33,6 @@ const images = [
     titleKey: "work.ecommerce.title",
     descriptionKey: "work.ecommerce.description",
     tech: "React · TypeScript · Redux · Tailwind CSS",
-    width: "20%",
     link: "https://shishimai1996.github.io/eCommerce-Website/",
   },
   {
@@ -44,7 +41,6 @@ const images = [
     titleKey: "work.unsplash.title",
     descriptionKey: "work.unsplash.description",
     tech: "Next.js · TypeScript · Unsplash API",
-    width: "20%",
     link: "https://unsplash-ad8gxniii-maishis-projects.vercel.app/",
   },
   {
@@ -53,7 +49,6 @@ const images = [
     titleKey: "work.chart.title",
     descriptionKey: "work.chart.description",
     tech: "React · Chart.js · TypeScript",
-    width: "40%",
     link: "https://shishimai1996.github.io/chartJs/",
   },
   {
@@ -62,102 +57,18 @@ const images = [
     titleKey: "work.weather.title",
     descriptionKey: "work.weather.description",
     tech: "JavaScript · OpenWeather API · CSS",
-    width: "40%",
     link: "https://shishimai1996.github.io/weatherApp/",
   },
 ];
 
-const ImageButton = styled(ButtonBase)(({ theme }) => ({
-  position: "relative",
-  height: 240,
-  borderRadius: "8px",
-  overflow: "hidden",
-  background: "rgba(255, 255, 255, 0.04)",
-  border: "1px solid rgba(255, 255, 255, 0.08)",
-  transition: "all 0.4s ease",
-
-  [theme.breakpoints.down("sm")]: {
-    width: "100% !important",
-    height: 120,
-  },
-
-  "&:hover, &.Mui-focusVisible": {
-    zIndex: 1,
-    transform: "translateY(-2px)",
-    background: "rgba(255, 255, 255, 0.055)",
-    border: "1px solid rgba(255, 255, 255, 0.12)",
-    boxShadow: "0 12px 40px rgba(0, 0, 0, 0.25)",
-
-    "& .MuiImageBackdrop-root": {
-      opacity: 0.5,
-    },
-    "& .MuiImageMarked-root": {
-      opacity: 1,
-      transform: "scale(1.1)",
-    },
-    "& .project-title": {
-      color: "#ffffff",
-    },
-    "& .project-details": {
-      opacity: 1,
-      display: "block",
-    },
-  },
-}));
-
-const ImageBackdrop = styled("span")(({ theme }) => ({
-  position: "absolute",
-  left: 0,
-  right: 0,
-  top: 0,
-  bottom: 0,
-  borderRadius: "8px",
-  backgroundColor: theme.palette.common.black,
-  opacity: 0.35,
-  transition: "opacity 0.3s ease",
-}));
-
-const ImageF = styled("span")(({ theme }) => ({
-  position: "absolute",
-  left: 0,
-  right: 0,
-  top: 0,
-  bottom: 0,
-  display: "flex",
-  flexDirection: "column",
-  alignItems: "center",
-  justifyContent: "center",
-  color: theme.palette.common.white,
-  zIndex: 2,
-  padding: theme.spacing(2),
-  textAlign: "center",
-}));
-
-const ImageMarked = styled("span")(() => ({
-  height: 3,
-  width: 20,
-  backgroundColor: "#5b8def",
-  position: "absolute",
-  bottom: -10,
-  left: "calc(50% - 10px)",
-  transition: "all 0.3s ease",
-  opacity: 0,
-  borderRadius: "2px",
-}));
-
 export default function Work() {
-  const router = useRouter();
   const { t } = useTranslation();
-
-  const handleClickWork = (link: string) => {
-    router.push(link);
-  };
 
   return (
     <Box
       sx={{
         width: "100%",
-        py: { xs: 8, md: 14 },
+        py: { xs: 8, md: 11 },
       }}
     >
       <Box
@@ -167,141 +78,161 @@ export default function Work() {
           mx: "auto",
         }}
       >
-        <Box sx={{ mb: 8, textAlign: { xs: "left", md: "center" }, maxWidth: 760, mx: "auto" }}>
-          <Typography
-            variant="overline"
-            sx={{
-              display: "inline-block",
-              color: "rgba(91, 141, 239, 0.8)",
-              letterSpacing: "0.3em",
-              mb: 2,
-              fontWeight: 500,
-              fontSize: "0.75rem",
-            }}
-          >
-            {t("work.overline")}
-          </Typography>
-          <Typography
-            variant="h4"
-            sx={{
-              color: "#ffffff",
-              fontWeight: 600,
-              letterSpacing: "-0.015em",
-              mb: 1,
-              lineHeight: 1.3,
-              fontSize: { xs: "1.75rem", md: "2rem" },
-            }}
-          >
-            {t("work.headline")}
-          </Typography>
-        </Box>
+        <SectionHeading
+          index={2}
+          overline={t("work.overline")}
+          headline={t("work.headline")}
+        />
         <Box
           sx={{
-            display: "flex",
-            flexDirection: "column",
-            alignItems: "center",
-            justifyContent: "center",
-            gap: { xs: 3, md: 4 },
+            display: "grid",
+            gridTemplateColumns: {
+              xs: "1fr",
+              sm: "repeat(2, 1fr)",
+              md: "repeat(3, 1fr)",
+            },
+            gap: { xs: 2.5, md: 3 },
+            maxWidth: 1200,
+            mx: "auto",
           }}
         >
-          <Box
-            sx={{
-              display: "grid",
-              gridTemplateColumns: {
-                xs: "1fr",
-                sm: "repeat(2, 1fr)",
-                md: "repeat(3, 1fr)",
-              },
-              gap: { xs: 2, md: 3 },
-              width: "100%",
-            }}
-          >
-            {images.map((image) => (
-              <ImageButton
-                focusRipple
-                key={image.id}
-                onClick={() => handleClickWork(image.link)}
-                aria-label={t(image.titleKey)}
+          {images.map((image, i) => (
+            <Reveal key={image.id} delay={(i % 3) * 90} sx={{ display: "flex" }}>
+            <Box
+              component="a"
+              href={image.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                width: "100%",
+                overflow: "hidden",
+                borderRadius: "14px",
+                border: "1px solid var(--pf-border)",
+                background: "var(--pf-surface)",
+                color: "inherit",
+                textDecoration: "none",
+                transition:
+                  "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+                "&:hover, &:focus-visible": {
+                  transform: "translateY(-6px)",
+                  boxShadow: "0 18px 40px -12px rgba(0, 0, 0, 0.55)",
+                  borderColor: "rgba(var(--pf-accent-rgb), 0.45)",
+                  background: "var(--pf-surface-hover)",
+                },
+                "&:hover img, &:focus-visible img": { transform: "scale(1.04)" },
+                "&:hover .work-cta, &:focus-visible .work-cta": {
+                  color: "var(--pf-accent)",
+                },
+                "&:focus-visible": {
+                  outline: "2px solid var(--pf-accent)",
+                  outlineOffset: "2px",
+                },
+              }}
+            >
+              <Box
                 sx={{
-                  width: "100%",
-                  minWidth: 200,
-                  height: { xs: 150, md: 220 },
+                  position: "relative",
+                  aspectRatio: "16 / 10",
+                  overflow: "hidden",
+                  borderBottom: "1px solid var(--pf-border)",
+                  "& img": { transition: "transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)" },
                 }}
               >
                 <Image
                   src={image.url}
-                  alt={t(image.titleKey)}
+                  alt=""
                   fill
-                  style={{
-                    borderRadius: "16px",
-                    objectFit: "cover",
-                  }}
+                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px"
+                  style={{ objectFit: "cover" }}
                 />
-                <ImageBackdrop className="MuiImageBackdrop-root" />
-                <ImageF aria-hidden="true">
-                  <Box
-                    sx={{
-                      position: "relative",
-                      display: "flex",
-                      flexDirection: "column",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      gap: 1,
-                      width: "100%",
-                      height: "100%",
-                    }}
-                  >
-                    <Typography
-                      className="project-title"
-                      component="span"
-                      variant="h6"
-                      fontWeight={700}
-                      color="inherit"
-                      sx={{
-                        letterSpacing: "0.5px",
-                        transition: "all 0.3s ease",
-                      }}
-                    >
-                      {t(image.titleKey)}
-                    </Typography>
+              </Box>
+              <Box
+                sx={{
+                  p: 2.5,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 1.5,
+                  flex: 1,
+                }}
+              >
+                <Typography
+                  component="h3"
+                  sx={{
+                    color: "var(--pf-text-primary)",
+                    fontWeight: 700,
+                    fontSize: "1.1rem",
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {t(image.titleKey)}
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "var(--pf-text-secondary)",
+                    fontSize: "0.9rem",
+                    lineHeight: 1.65,
+                    display: "-webkit-box",
+                    WebkitLineClamp: 3,
+                    WebkitBoxOrient: "vertical",
+                    overflow: "hidden",
+                  }}
+                >
+                  {t(image.descriptionKey)}
+                </Typography>
+                <Box
+                  component="ul"
+                  aria-label="Tech stack"
+                  sx={{
+                    listStyle: "none",
+                    p: 0,
+                    m: 0,
+                    display: "flex",
+                    flexWrap: "wrap",
+                    gap: 0.75,
+                  }}
+                >
+                  {image.tech.split(" · ").map((tech) => (
                     <Box
-                      className="project-details"
+                      component="li"
+                      key={tech}
                       sx={{
-                        opacity: 0,
-                        display: "none",
-                        transition: "all 0.3s ease",
-                        textAlign: "center",
+                        px: 1.1,
+                        py: 0.35,
+                        borderRadius: "999px",
+                        fontSize: "0.72rem",
+                        fontWeight: 600,
+                        color: "var(--pf-accent)",
+                        background: "rgba(var(--pf-accent-rgb), 0.1)",
+                        border: "1px solid rgba(var(--pf-accent-rgb), 0.22)",
                       }}
                     >
-                      <Typography
-                        variant="caption"
-                        sx={{
-                          color: "rgba(255, 255, 255, 0.85)",
-                          fontSize: "0.75rem",
-                          lineHeight: 1.4,
-                          display: "block",
-                          mb: 0.5,
-                        }}
-                      >
-                        {t(image.descriptionKey)}
-                      </Typography>
-                      <Typography
-                        variant="caption"
-                        sx={{
-                          color: "rgba(91, 141, 239, 0.85)",
-                          fontSize: "0.7rem",
-                          display: "block",
-                        }}
-                      >
-                        {image.tech}
-                      </Typography>
+                      {tech}
                     </Box>
-                    <ImageMarked className="MuiImageMarked-root" />
-                  </Box>
-                </ImageF>
-              </ImageButton>
-            ))}
-          </Box>
+                  ))}
+                </Box>
+                <Box
+                  className="work-cta"
+                  sx={{
+                    mt: "auto",
+                    pt: 0.5,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 0.5,
+                    color: "var(--pf-text-muted)",
+                    fontSize: "0.85rem",
+                    fontWeight: 600,
+                    transition: "color 0.2s ease",
+                  }}
+                >
+                  {t("work.viewLive")}
+                  <ArrowOutwardIcon sx={{ fontSize: "1rem" }} aria-hidden />
+                </Box>
+              </Box>
+            </Box>
+            </Reveal>
+          ))}
         </Box>
       </Box>
     </Box>

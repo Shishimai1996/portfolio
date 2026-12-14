@@ -1,5 +1,7 @@
 "use client";
 
+import { Reveal } from "./reveal";
+import { SectionHeading } from "./sectionHeading";
 import { Box, Grid2, Stack, Typography, Container } from "@mui/material";
 import * as React from "react";
 import { useTranslation } from "react-i18next";
@@ -44,39 +46,16 @@ const Skill = () => {
     <Box
       sx={{
         width: "100%",
-        py: { xs: 8, md: 12 },
+        py: { xs: 8, md: 11 },
         overflow: "visible",
       }}
     >
       <Container maxWidth="xl" sx={{ overflow: "visible" }}>
-        <Box sx={{ mb: 8, textAlign: { xs: "left", md: "center" }, maxWidth: 760, mx: "auto" }}>
-          <Typography
-            variant="overline"
-            sx={{
-              display: "inline-block",
-              color: "rgba(91, 141, 239, 0.8)",
-              letterSpacing: "0.3em",
-              mb: 2,
-              fontWeight: 500,
-              fontSize: "0.75rem",
-            }}
-          >
-            {t("skill.overline")}
-          </Typography>
-          <Typography
-            variant="h4"
-            sx={{
-              color: "#ffffff",
-              fontWeight: 600,
-              letterSpacing: "-0.015em",
-              mb: 1,
-              lineHeight: 1.3,
-              fontSize: { xs: "1.75rem", md: "2rem" },
-            }}
-          >
-            {t("skill.headline")}
-          </Typography>
-        </Box>
+        <SectionHeading
+          index={1}
+          overline={t("skill.overline")}
+          headline={t("skill.headline")}
+        />
         <Grid2
           container
           spacing={{ xs: 5, md: 4 }}
@@ -88,7 +67,7 @@ const Skill = () => {
             },
           }}
         >
-          {skillList.map((skill) => (
+          {skillList.map((skill, i) => (
             <Grid2
               size={{ xs: 12, md: 12 }}
               key={skill.id}
@@ -96,6 +75,7 @@ const Skill = () => {
                 display: "flex",
               }}
             >
+              <Reveal delay={(i % 2) * 90} sx={{ display: "flex", width: "100%" }}>
               <Stack
                 sx={{
                   display: "flex",
@@ -104,14 +84,14 @@ const Skill = () => {
                   alignItems: "center",
                   p: { xs: 4, md: 5 },
                   borderRadius: "8px",
-                  background: "rgba(255, 255, 255, 0.04)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  background: "var(--pf-surface)",
+                  border: "1px solid var(--pf-border)",
                   transition: "all 0.4s ease",
                   width: "100%",
                   backdropFilter: "blur(8px)",
                   "&:hover": {
-                    background: "rgba(255, 255, 255, 0.055)",
-                    borderColor: "rgba(255, 255, 255, 0.12)",
+                    background: "var(--pf-surface-hover)",
+                    borderColor: "var(--pf-border-strong)",
                     boxShadow: "0 8px 32px rgba(0, 0, 0, 0.2)",
                   },
                 }}
@@ -121,7 +101,7 @@ const Skill = () => {
                   sx={{
                     textAlign: "center",
                     fontWeight: 700,
-                    color: "#ffffff",
+                    color: "var(--pf-text-primary)",
                     mb: 3,
                     letterSpacing: "0.3px",
                   }}
@@ -147,14 +127,14 @@ const Skill = () => {
                           transition: "all 0.3s ease",
                           cursor: "pointer",
                           padding: "8px",
-                          background: "rgba(255, 255, 255, 0.05)",
-                          border: "1px solid rgba(255, 255, 255, 0.1)",
+                          background: "var(--pf-surface)",
+                          border: "1px solid var(--pf-border)",
 
                           "&:hover": {
                             transform: "translateY(-4px) scale(1.05)",
                             boxShadow: "0 8px 16px rgba(0, 0, 0, 0.3)",
-                            background: "rgba(255, 255, 255, 0.08)",
-                            borderColor: "rgba(91, 141, 239, 0.3)",
+                            background: "var(--pf-surface-hover)",
+                            borderColor: "rgba(var(--pf-accent-rgb), 0.3)",
                           },
                           "&:hover img": {
                             filter: "brightness(1.15)",
@@ -186,10 +166,11 @@ const Skill = () => {
                   ))}
                 </Stack>
               </Stack>
+              </Reveal>
             </Grid2>
           ))}
 
-          {aiCloudSkillList.map((category) => (
+          {aiCloudSkillList.map((category, i) => (
             <Grid2
               size={{ xs: 12, md: 12 }}
               key={category.id}
@@ -197,6 +178,7 @@ const Skill = () => {
                 display: "flex",
               }}
             >
+              <Reveal delay={(i % 2) * 90} sx={{ display: "flex", width: "100%" }}>
               <Stack
                 sx={{
                   display: "flex",
@@ -205,14 +187,14 @@ const Skill = () => {
                   alignItems: "center",
                   p: { xs: 4, md: 5 },
                   borderRadius: "8px",
-                  background: "rgba(255, 255, 255, 0.04)",
-                  border: "1px solid rgba(255, 255, 255, 0.08)",
+                  background: "var(--pf-surface)",
+                  border: "1px solid var(--pf-border)",
                   transition: "all 0.4s ease",
                   width: "100%",
                   backdropFilter: "blur(8px)",
                   "&:hover": {
-                    background: "rgba(255, 255, 255, 0.055)",
-                    borderColor: "rgba(255, 255, 255, 0.12)",
+                    background: "var(--pf-surface-hover)",
+                    borderColor: "var(--pf-border-strong)",
                     boxShadow: "0 8px 32px rgba(0, 0, 0, 0.2)",
                   },
                 }}
@@ -222,7 +204,7 @@ const Skill = () => {
                   sx={{
                     textAlign: "center",
                     fontWeight: 700,
-                    color: "#ffffff",
+                    color: "var(--pf-text-primary)",
                     mb: 3,
                     letterSpacing: "0.3px",
                   }}
@@ -246,19 +228,19 @@ const Skill = () => {
                         px: 2.5,
                         py: 1.25,
                         borderRadius: "999px",
-                        background: "rgba(255, 255, 255, 0.05)",
-                        border: "1px solid rgba(255, 255, 255, 0.1)",
+                        background: "var(--pf-surface)",
+                        border: "1px solid var(--pf-border)",
                         transition: "all 0.3s ease",
                         "&:hover": {
                           transform: "translateY(-4px) scale(1.05)",
-                          background: "rgba(255, 255, 255, 0.08)",
-                          borderColor: "rgba(255, 255, 255, 0.2)",
+                          background: "var(--pf-surface-hover)",
+                          borderColor: "var(--pf-border-strong)",
                         },
                       }}
                     >
                       <Typography
                         variant="body2"
-                        sx={{ color: "rgba(255, 255, 255, 0.85)", fontWeight: 500 }}
+                        sx={{ color: "var(--pf-text-secondary)", fontWeight: 500 }}
                       >
                         {item}
                       </Typography>
@@ -266,6 +248,7 @@ const Skill = () => {
                   ))}
                 </Stack>
               </Stack>
+              </Reveal>
             </Grid2>
           ))}
         </Grid2>

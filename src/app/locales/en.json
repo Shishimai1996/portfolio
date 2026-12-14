@@ -6,7 +6,6 @@
   "frameWork": "FrameWork",
   "designTool": "Design Tool",
   "developmentTool": "Development Tool",
-  "like": "Like",
   "translate": "Language Exchange",
   "university": "Sugiyama University",
   "woven": "Woven by Toyota. Inc",
@@ -25,7 +24,10 @@
     "bio2": "Comfortable owning technical decisions — rendering strategy, component architecture, performance — and partnering directly with stakeholders to turn ambiguous requirements into shipped, reliable products.",
     "focusAreas": "Focus areas: React/Next.js architecture, design systems, Core Web Vitals & performance, LLM/RAG integration, and cross-functional technical leadership.",
     "closing": "I help teams turn ambiguous product requirements into fast, thoughtfully architected frontend experiences.",
-    "emailLabel": "Email"
+    "emailLabel": "Email",
+    "name": "Mai Shimizu",
+    "ctaWork": "View work",
+    "ctaResume": "View resume"
   },
   "resume": {
     "overline": "PROFESSIONAL JOURNEY",
@@ -66,6 +68,7 @@
     "cloudBackend": "Cloud & Backend"
   },
   "work": {
+    "viewLive": "View live demo",
     "overline": "SELECTED WORK",
     "headline": "A collection of product-focused builds that balance usability, performance, and clarity.",
     "rag": {
@@ -92,5 +95,10 @@
       "title": "OpenWeather API",
       "description": "Developed a real-time weather experience focused on clarity, usability, and API-driven data handling."
     }
+  },
+  "contact": {
+    "overline": "Contact",
+    "headline": "Let's build something together.",
+    "cta": "Send an email"
   }
 }

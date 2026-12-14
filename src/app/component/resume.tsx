@@ -1,5 +1,6 @@
 "use client";
 
+import { SectionHeading } from "./sectionHeading";
 import React, { useRef, useEffect } from "react";
 import Box from "@mui/material/Box";
 import { Stack, Typography, Container } from "@mui/material";
@@ -35,13 +36,16 @@ const TimelineItem = ({
   useEffect(() => {
     if (!dotRef.current || !itemRef.current || !contentRef.current) return;
 
-    // スクロール連動の光る効果
+    // Users who prefer reduced motion see the content immediately.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // Reveal once as the item scrolls in, then keep it visible
+    // (reversing hid already-read entries and left gaps on the page).
     const timeline = gsap.timeline({
       scrollTrigger: {
         trigger: itemRef.current,
-        start: "top 80%",
-        end: "bottom 20%",
-        toggleActions: "play reverse play reverse",
+        start: "top 85%",
+        once: true,
       },
     });
 
@@ -49,14 +53,14 @@ const TimelineItem = ({
       dotRef.current,
       {
         scale: 0.95,
-        boxShadow: "0 0 8px rgba(91, 141, 239, 0.2)",
+        boxShadow: "0 0 8px rgba(var(--pf-accent-rgb), 0.2)",
       },
       {
         scale: 1.3,
-        boxShadow: "0 0 24px rgba(91, 141, 239, 0.6)",
+        boxShadow: "0 0 24px rgba(var(--pf-accent-rgb), 0.6)",
         duration: 0.7,
         ease: "power2.out",
-        delay: index * 0.15,
+        delay: Math.min(index * 0.05, 0.15),
       },
     );
 
@@ -79,7 +83,7 @@ const TimelineItem = ({
     const handleMouseEnter = () => {
       gsap.to(dotRef.current, {
         scale: 1.5,
-        boxShadow: "0 0 32px rgba(91, 141, 239, 0.8)",
+        boxShadow: "0 0 32px rgba(var(--pf-accent-rgb), 0.8)",
         duration: 0.3,
         ease: "power2.out",
       });
@@ -88,7 +92,7 @@ const TimelineItem = ({
     const handleMouseLeave = () => {
       gsap.to(dotRef.current, {
         scale: 1.3,
-        boxShadow: "0 0 24px rgba(91, 141, 239, 0.6)",
+        boxShadow: "0 0 24px rgba(var(--pf-accent-rgb), 0.6)",
         duration: 0.3,
         ease: "power2.out",
       });
@@ -133,14 +137,14 @@ const TimelineItem = ({
             p: 4,
             borderRadius: "8px",
             backdropFilter: "blur(8px)",
-            background: "rgba(255, 255, 255, 0.04)",
-            border: "1px solid rgba(255, 255, 255, 0.08)",
+            background: "var(--pf-surface)",
+            border: "1px solid var(--pf-border)",
             transition: "all 0.4s ease",
             opacity: 0,
             transform: "translateY(24px)",
             "&:hover": {
-              background: "rgba(255, 255, 255, 0.055)",
-              borderColor: "rgba(91, 141, 239, 0.3)",
+              background: "var(--pf-surface-hover)",
+              borderColor: "rgba(var(--pf-accent-rgb), 0.3)",
               boxShadow: "0 12px 40px rgba(0, 0, 0, 0.2)",
             },
           }}
@@ -149,7 +153,7 @@ const TimelineItem = ({
             variant="body1"
             fontWeight={700}
             sx={{
-              color: "rgba(255, 255, 255, 0.95)",
+              color: "var(--pf-text-primary)",
               mb: 1,
             }}
           >
@@ -159,7 +163,7 @@ const TimelineItem = ({
             <Typography
               variant="body2"
               sx={{
-                color: "rgba(255, 255, 255, 0.6)",
+                color: "var(--pf-text-muted)",
                 mb: 0.5,
               }}
             >
@@ -169,7 +173,7 @@ const TimelineItem = ({
           <Typography
             variant="body2"
             sx={{
-              color: "rgba(91, 141, 239, 0.85)",
+              color: "rgba(var(--pf-accent-rgb), 0.85)",
               mb: 1,
             }}
           >
@@ -182,7 +186,7 @@ const TimelineItem = ({
                   key={i}
                   variant="body2"
                   sx={{
-                    color: "rgba(255, 255, 255, 0.7)",
+                    color: "var(--pf-text-muted)",
                     lineHeight: 1.7,
                     display: "flex",
                     gap: 1,
@@ -190,7 +194,7 @@ const TimelineItem = ({
                 >
                   <Box
                     component="span"
-                    sx={{ color: "rgba(91, 141, 239, 0.85)", flexShrink: 0 }}
+                    sx={{ color: "rgba(var(--pf-accent-rgb), 0.85)", flexShrink: 0 }}
                   >
                     ▸
                   </Box>
@@ -202,7 +206,7 @@ const TimelineItem = ({
             <Typography
               variant="body2"
               sx={{
-                color: "rgba(255, 255, 255, 0.7)",
+                color: "var(--pf-text-muted)",
                 lineHeight: 1.7,
               }}
             >
@@ -223,9 +227,9 @@ const TimelineItem = ({
           width: "20px",
           height: "20px",
           borderRadius: "50%",
-          background: "#5b8def",
+          background: "var(--pf-accent)",
           border: "3px solid rgba(0, 0, 0, 0.8)",
-          boxShadow: "0 0 16px rgba(91, 141, 239, 0.5)",
+          boxShadow: "0 0 16px rgba(var(--pf-accent-rgb), 0.5)",
           zIndex: 10,
           transition: "all 0.3s ease",
         }}
@@ -236,6 +240,18 @@ const TimelineItem = ({
 
 export default function Resume() {
   const { t } = useTranslation();
+
+  // Sections above load images/fonts after mount, shifting this one down;
+  // recompute ScrollTrigger positions once the page has settled.
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh();
+    if (document.readyState === "complete") {
+      const id = setTimeout(refresh, 300);
+      return () => clearTimeout(id);
+    }
+    window.addEventListener("load", refresh);
+    return () => window.removeEventListener("load", refresh);
+  }, []);
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down("md"));
 
@@ -243,7 +259,7 @@ export default function Resume() {
     <Box
       sx={{
         width: "100%",
-        py: { xs: 8, md: 14 },
+        py: { xs: 8, md: 11 },
         position: "relative",
         overflow: "hidden",
       }}
@@ -265,7 +281,7 @@ export default function Resume() {
         >
           <path
             d="M 2 0 Q 3 25 2 50 T 2 100"
-            stroke="rgba(91, 141, 239, 0.45)"
+            stroke="rgba(var(--pf-accent-rgb), 0.45)"
             strokeWidth="2"
             fill="none"
             vectorEffect="non-scaling-stroke"
@@ -276,33 +292,11 @@ export default function Resume() {
       <Container maxWidth="lg">
         <Box sx={{ position: "relative", zIndex: 2 }}>
           {/* Title */}
-          <Box sx={{ textAlign: "center", mb: 12 }}>
-            <Typography
-              variant="overline"
-              sx={{
-                display: "inline-block",
-                color: "rgba(91, 141, 239, 0.8)",
-                letterSpacing: "0.3em",
-                mb: 2,
-                fontWeight: 500,
-                fontSize: "0.75rem",
-              }}
-            >
-              {t("resume.overline")}
-            </Typography>
-            <Typography
-              variant="h4"
-              fontWeight={600}
-              sx={{
-                color: "#ffffff",
-                letterSpacing: "-0.015em",
-                lineHeight: 1.3,
-                fontSize: { xs: "1.75rem", md: "2rem" },
-              }}
-            >
-              {t("resume.headline")}
-            </Typography>
-          </Box>
+          <SectionHeading
+            index={3}
+            overline={t("resume.overline")}
+            headline={t("resume.headline")}
+          />
 
           {/* Timeline */}
           <Box sx={{ maxWidth: "900px", mx: "auto" }}>
@@ -361,10 +355,10 @@ export default function Resume() {
                   height: "20px",
                   borderRadius: "50%",
                   background:
-                    "#5b8def",
+                    "var(--pf-accent)",
                   border: "3px solid rgba(0, 0, 0, 0.8)",
                   boxShadow:
-                    "0 0 16px rgba(91, 141, 239, 0.5)",
+                    "0 0 16px rgba(var(--pf-accent-rgb), 0.5)",
                   zIndex: 10,
                 }}
               />
@@ -380,15 +374,15 @@ export default function Resume() {
                     p: 3,
                     borderRadius: "12px",
                     backdropFilter: "blur(10px)",
-                    background: "rgba(255, 255, 255, 0.03)",
-                    border: "2px dashed rgba(91, 141, 239, 0.3)",
+                    background: "var(--pf-surface)",
+                    border: "2px dashed rgba(var(--pf-accent-rgb), 0.3)",
                     textAlign: "center",
                   }}
                 >
                   <Typography
                     variant="body2"
                     sx={{
-                      color: "rgba(91, 141, 239, 0.85)",
+                      color: "rgba(var(--pf-accent-rgb), 0.85)",
                       fontWeight: 600,
                     }}
                   >

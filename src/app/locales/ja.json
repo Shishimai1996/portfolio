@@ -6,7 +6,6 @@
   "frameWork": "フレームワーク",
   "designTool": "デザインツール",
   "developmentTool": "開発ツール",
-  "like": "いいね",
   "translate": "言語切替",
   "university": "椙山大学",
   "woven": "ウーブンバイトヨタ",
@@ -25,7 +24,10 @@
     "bio2": "レンダリング戦略、コンポーネント設計、パフォーマンスなど技術的な意思決定を主体的に担い、ステークホルダーと直接連携しながら曖昧な要件を確実にリリースされた製品へと落とし込む。",
     "focusAreas": "注力領域: React/Next.jsアーキテクチャ、デザインシステム、Core Web Vitals・パフォーマンス、LLM/RAG統合、部門横断的な技術リーダーシップ。",
     "closing": "曖昧なプロダクト要件を、高速かつ丁寧に設計されたフロントエンド体験へと変えることでチームを支援します。",
-    "emailLabel": "メール"
+    "emailLabel": "メール",
+    "name": "Mai Shimizu",
+    "ctaWork": "実績を見る",
+    "ctaResume": "経歴を見る"
   },
   "resume": {
     "overline": "職務経歴",
@@ -66,6 +68,7 @@
     "cloudBackend": "クラウド・バックエンド"
   },
   "work": {
+    "viewLive": "デモを見る",
     "overline": "制作実績",
     "headline": "使いやすさ・パフォーマンス・分かりやすさのバランスを意識した、プロダクト志向の制作実績集。",
     "rag": {
@@ -92,5 +95,10 @@
       "title": "OpenWeather API",
       "description": "分かりやすさ・使いやすさ・API駆動のデータ処理を重視した、リアルタイム天気予報アプリを開発。"
     }
+  },
+  "contact": {
+    "overline": "Contact",
+    "headline": "お気軽にご連絡ください。",
+    "cta": "メールで連絡する"
   }
 }

@@ -110,6 +110,30 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/*
+ * Portfolio design tokens — change colors here, not in components.
+ * Palette: navy background with claret/burgundy accents
+ * (British heritage colors, echoing the Tasmanian flag's navy and red).
+ * --pf-accent is the readable claret for text, lines and tints (4.9:1 on the bg);
+ * --pf-accent-strong is deep burgundy for filled buttons (white text, 9:1).
+ * Keep the *-rgb values and ACCENT/BACKGROUND in theme.ts in sync.
+ */
+:root {
+  --pf-bg: #0c1322;
+  --pf-bg-rgb: 12, 19, 34;
+  --pf-surface-raised: #152036;
+  --pf-accent: #cf5f75;
+  --pf-accent-rgb: 207, 95, 117;
+  --pf-accent-strong: #8c1c3a;
+  --pf-text-primary: rgba(255, 255, 255, 0.94);
+  --pf-text-secondary: rgba(255, 255, 255, 0.76);
+  --pf-text-muted: rgba(255, 255, 255, 0.58);
+  --pf-surface: rgba(255, 255, 255, 0.04);
+  --pf-surface-hover: rgba(255, 255, 255, 0.07);
+  --pf-border: rgba(255, 255, 255, 0.09);
+  --pf-border-strong: rgba(255, 255, 255, 0.16);
+}
+
 html {
   height: auto;
   overflow-y: auto;
@@ -124,8 +148,9 @@ html {
     margin: 0;
     padding: 0;
     height: auto;
-    overflow-x: hidden;
-    overflow-y: auto;
+    /* clip (not hidden) so body doesn't become a scroll container,
+       which would break position: sticky on the section nav. */
+    overflow-x: clip;
   }
 }
 
