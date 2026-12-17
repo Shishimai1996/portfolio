@@ -41,7 +41,7 @@ const images = [
     titleKey: "work.unsplash.title",
     descriptionKey: "work.unsplash.description",
     tech: "Next.js · TypeScript · Unsplash API",
-    link: "https://unsplash-ad8gxniii-maishis-projects.vercel.app/",
+    link: "https://unsplash-fe.vercel.app/",
   },
   {
     id: "chart",
@@ -97,140 +97,149 @@ export default function Work() {
           }}
         >
           {images.map((image, i) => (
-            <Reveal key={image.id} delay={(i % 3) * 90} sx={{ display: "flex" }}>
-            <Box
-              component="a"
-              href={image.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              sx={{
-                display: "flex",
-                flexDirection: "column",
-                width: "100%",
-                overflow: "hidden",
-                borderRadius: "14px",
-                border: "1px solid var(--pf-border)",
-                background: "var(--pf-surface)",
-                color: "inherit",
-                textDecoration: "none",
-                transition:
-                  "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
-                "&:hover, &:focus-visible": {
-                  transform: "translateY(-6px)",
-                  boxShadow: "0 18px 40px -12px rgba(0, 0, 0, 0.55)",
-                  borderColor: "rgba(var(--pf-accent-rgb), 0.45)",
-                  background: "var(--pf-surface-hover)",
-                },
-                "&:hover img, &:focus-visible img": { transform: "scale(1.04)" },
-                "&:hover .work-cta, &:focus-visible .work-cta": {
-                  color: "var(--pf-accent)",
-                },
-                "&:focus-visible": {
-                  outline: "2px solid var(--pf-accent)",
-                  outlineOffset: "2px",
-                },
-              }}
+            <Reveal
+              key={image.id}
+              delay={(i % 3) * 90}
+              sx={{ display: "flex" }}
             >
               <Box
+                component="a"
+                href={image.link}
+                target="_blank"
+                rel="noopener noreferrer"
                 sx={{
-                  position: "relative",
-                  aspectRatio: "16 / 10",
-                  overflow: "hidden",
-                  borderBottom: "1px solid var(--pf-border)",
-                  "& img": { transition: "transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)" },
-                }}
-              >
-                <Image
-                  src={image.url}
-                  alt=""
-                  fill
-                  sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px"
-                  style={{ objectFit: "cover" }}
-                />
-              </Box>
-              <Box
-                sx={{
-                  p: 2.5,
                   display: "flex",
                   flexDirection: "column",
-                  gap: 1.5,
-                  flex: 1,
+                  width: "100%",
+                  overflow: "hidden",
+                  borderRadius: "14px",
+                  border: "1px solid var(--pf-border)",
+                  background: "var(--pf-surface)",
+                  color: "inherit",
+                  textDecoration: "none",
+                  transition:
+                    "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease, box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1)",
+                  "&:hover, &:focus-visible": {
+                    transform: "translateY(-6px)",
+                    boxShadow: "0 18px 40px -12px rgba(0, 0, 0, 0.55)",
+                    borderColor: "rgba(var(--pf-accent-rgb), 0.45)",
+                    background: "var(--pf-surface-hover)",
+                  },
+                  "&:hover img, &:focus-visible img": {
+                    transform: "scale(1.04)",
+                  },
+                  "&:hover .work-cta, &:focus-visible .work-cta": {
+                    color: "var(--pf-accent)",
+                  },
+                  "&:focus-visible": {
+                    outline: "2px solid var(--pf-accent)",
+                    outlineOffset: "2px",
+                  },
                 }}
               >
-                <Typography
-                  component="h3"
-                  sx={{
-                    color: "var(--pf-text-primary)",
-                    fontWeight: 700,
-                    fontSize: "1.1rem",
-                    lineHeight: 1.3,
-                  }}
-                >
-                  {t(image.titleKey)}
-                </Typography>
-                <Typography
-                  sx={{
-                    color: "var(--pf-text-secondary)",
-                    fontSize: "0.9rem",
-                    lineHeight: 1.65,
-                    display: "-webkit-box",
-                    WebkitLineClamp: 3,
-                    WebkitBoxOrient: "vertical",
-                    overflow: "hidden",
-                  }}
-                >
-                  {t(image.descriptionKey)}
-                </Typography>
                 <Box
-                  component="ul"
-                  aria-label="Tech stack"
                   sx={{
-                    listStyle: "none",
-                    p: 0,
-                    m: 0,
-                    display: "flex",
-                    flexWrap: "wrap",
-                    gap: 0.75,
+                    position: "relative",
+                    aspectRatio: "16 / 10",
+                    overflow: "hidden",
+                    borderBottom: "1px solid var(--pf-border)",
+                    "& img": {
+                      transition:
+                        "transform 0.8s cubic-bezier(0.22, 1, 0.36, 1)",
+                    },
                   }}
                 >
-                  {image.tech.split(" · ").map((tech) => (
-                    <Box
-                      component="li"
-                      key={tech}
-                      sx={{
-                        px: 1.1,
-                        py: 0.35,
-                        borderRadius: "999px",
-                        fontSize: "0.72rem",
-                        fontWeight: 600,
-                        color: "var(--pf-accent)",
-                        background: "rgba(var(--pf-accent-rgb), 0.1)",
-                        border: "1px solid rgba(var(--pf-accent-rgb), 0.22)",
-                      }}
-                    >
-                      {tech}
-                    </Box>
-                  ))}
+                  <Image
+                    src={image.url}
+                    alt=""
+                    fill
+                    sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 400px"
+                    style={{ objectFit: "cover" }}
+                  />
                 </Box>
                 <Box
-                  className="work-cta"
                   sx={{
-                    mt: "auto",
-                    pt: 0.5,
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 0.5,
-                    color: "var(--pf-text-muted)",
-                    fontSize: "0.85rem",
-                    fontWeight: 600,
-                    transition: "color 0.2s ease",
+                    p: 2.5,
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 1.5,
+                    flex: 1,
                   }}
                 >
-                  {t("work.viewLive")}
-                  <ArrowOutwardIcon sx={{ fontSize: "1rem" }} aria-hidden />
+                  <Typography
+                    component="h3"
+                    sx={{
+                      color: "var(--pf-text-primary)",
+                      fontWeight: 700,
+                      fontSize: "1.1rem",
+                      lineHeight: 1.3,
+                    }}
+                  >
+                    {t(image.titleKey)}
+                  </Typography>
+                  <Typography
+                    sx={{
+                      color: "var(--pf-text-secondary)",
+                      fontSize: "0.9rem",
+                      lineHeight: 1.65,
+                      display: "-webkit-box",
+                      WebkitLineClamp: 3,
+                      WebkitBoxOrient: "vertical",
+                      overflow: "hidden",
+                    }}
+                  >
+                    {t(image.descriptionKey)}
+                  </Typography>
+                  <Box
+                    component="ul"
+                    aria-label="Tech stack"
+                    sx={{
+                      listStyle: "none",
+                      p: 0,
+                      m: 0,
+                      display: "flex",
+                      flexWrap: "wrap",
+                      gap: 0.75,
+                    }}
+                  >
+                    {image.tech.split(" · ").map((tech) => (
+                      <Box
+                        component="li"
+                        key={tech}
+                        sx={{
+                          px: 1.1,
+                          py: 0.35,
+                          borderRadius: "999px",
+                          fontSize: "0.72rem",
+                          fontWeight: 600,
+                          color: "var(--pf-accent)",
+                          background: "rgba(var(--pf-accent-rgb), 0.1)",
+                          border: "1px solid rgba(var(--pf-accent-rgb), 0.22)",
+                        }}
+                      >
+                        {tech}
+                      </Box>
+                    ))}
+                  </Box>
+                  <Box
+                    className="work-cta"
+                    sx={{
+                      mt: "auto",
+                      pt: 0.5,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 0.5,
+                      color: "var(--pf-text-muted)",
+                      fontSize: "0.85rem",
+                      fontWeight: 600,
+                      transition: "color 0.2s ease",
+                    }}
+                  >
+                    {t("work.viewLive")}
+                    <ArrowOutwardIcon sx={{ fontSize: "1rem" }} aria-hidden />
+                  </Box>
                 </Box>
               </Box>
-            </Box>
             </Reveal>
           ))}
         </Box>
