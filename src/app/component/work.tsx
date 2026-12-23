@@ -25,7 +25,7 @@ const images = [
     titleKey: "work.todo.title",
     descriptionKey: "work.todo.description",
     tech: "Next.js · TypeScript · PostgreSQL · REST API",
-    link: "http://52.194.34.190/",
+    link: "https://todo-list-nu-seven-44.vercel.app",
   },
   {
     id: "ecommerce",
